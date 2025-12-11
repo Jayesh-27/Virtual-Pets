@@ -26,8 +26,8 @@ Object::Object() : Animation(this) {
 
 void Object::ShaderHandling()
 {
-    shaderProgram = Shader("C:\\Users\\jayes\\Desktop\\Virtual Pets\\VirtualPets\\Resources Files\\default.vert",
-        "C:\\Users\\jayes\\Desktop\\Virtual Pets\\VirtualPets\\Resources Files\\default.frag");    
+    shaderProgram = Shader("C:\\Users\\jayes\\Desktop\\Virtual Pets\\VirtualPets\\Libraries\\default.vert",
+                           "C:\\Users\\jayes\\Desktop\\Virtual Pets\\VirtualPets\\Libraries\\default.frag");
 }
 
 void Object::VBO_VAO_EBO()
@@ -50,7 +50,7 @@ void Object::VBO_VAO_EBO()
 
     GLenum err;
     while ((err = glGetError()) != GL_NO_ERROR)
-        std::cout << "GL ERRORRRRRRR: " << err << std::endl;
+        std::cout << "GL ERROR: " << err << std::endl;
     std::cout << "Object Created Successfully\n";
 }
 

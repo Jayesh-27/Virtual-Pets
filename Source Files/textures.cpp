@@ -1,10 +1,11 @@
 #include <textures.h>
 
+
 textures::textures()
 {
     stbi_set_flip_vertically_on_load(true);
-    unsigned char* data = stbi_load("C:/Users/jayes/Desktop/Assests/Penguin.png", &imgWidth, &imgHeight, &nrChannels, 4);
-    
+    unsigned char* data = stbi_load("C:\\Users\\jayes\\Desktop\\Virtual Pets\\VirtualPets\\Assets\\Penguin.png", &imgWidth, &imgHeight, &nrChannels, 4);
+
     std::cout << "Image loaded: " << imgWidth << "x" << imgHeight << " with " << nrChannels << " channels" << std::endl;
     if (!data) {
         std::cerr << "Failed to load image\n";
@@ -43,7 +44,7 @@ void textures::changeCursor(GLFWwindow* window)
 {
     stbi_set_flip_vertically_on_load(false);  
 
-    cursorData = stbi_load("C:\\Users\\jayes\\Desktop\\Assests\\Fire.png", &imgWidth, &imgHeight, &nrChannels, 4);
+    cursorData = stbi_load("C:\\Users\\jayes\\Desktop\\Virtual Pets\\VirtualPets\\Assets\\Fire.png", &imgWidth, &imgHeight, &nrChannels, 4);
 
     if (cursorData) {
         GLFWimage image;

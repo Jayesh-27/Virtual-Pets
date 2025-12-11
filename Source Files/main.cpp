@@ -7,7 +7,7 @@ int main()
 {    
     int N = 1;
     std::vector<Object*> objects;    
-
+    
     Window window;
 
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
@@ -25,7 +25,7 @@ int main()
 
         objects[i]->transform.position.x = 0.0f;
         objects[i]->transform.position.y = -0.84f;
-        objects[i]->transform.scale = Vector3(0.25f, 0.4f, 1.0f);        
+        objects[i]->transform.scale = Vector3(0.25f, 0.4f, 1.0f);
     }
 
     textures texture;
@@ -82,7 +82,6 @@ int main()
             }
             objects[i]->Render();            
         }
-
 
         window.swapBuffer();
         glfwPollEvents();
