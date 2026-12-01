@@ -5,7 +5,7 @@
 
 int main()
 {    
-    int N = 1;
+    int N = 3;   // number of penguins
     std::vector<Object*> objects;    
     
     Window window;
@@ -23,7 +23,8 @@ int main()
         std::cout << "\n\nObject: " << i << "\n";
         objects.push_back(new Object);
 
-        objects[i]->transform.position.x = 0.0f;
+        // spread penguins evenly across the screen so they don't overlap
+        objects[i]->transform.position.x = (N > 1) ? -0.6f + 1.2f * i / (N - 1) : 0.0f;
         objects[i]->transform.position.y = -0.84f;
         objects[i]->transform.scale = Vector3(0.25f, 0.4f, 1.0f);
     }
@@ -44,11 +45,22 @@ int main()
         glBindTexture(GL_TEXTURE_2D, texture.texture);
 
         window.getCursorPosition();
-        if ((window.ndcX >= objects[0]->transform.position.x - 0.09f) &&
-            (window.ndcX <= objects[0]->transform.position.x + 0.08f) &&
-            (window.ndcY >= objects[0]->transform.position.y - 0.17f) &&
-            (window.ndcY <= objects[0]->transform.position.y + 0.17f) &&
-            !runAnimation)
+
+        // is the cursor over any penguin?
+        bool overPenguin = false;
+        for (int i = 0; i < N; i++)
+        {
+            if ((window.ndcX >= objects[i]->transform.position.x - 0.09f) &&
+                (window.ndcX <= objects[i]->transform.position.x + 0.08f) &&
+                (window.ndcY >= objects[i]->transform.position.y - 0.17f) &&
+                (window.ndcY <= objects[i]->transform.position.y + 0.17f))
+            {
+                overPenguin = true;
+                break;
+            }
+        }
+
+        if (overPenguin && !runAnimation)
         {
             glfwSetWindowAttrib(window.window, GLFW_MOUSE_PASSTHROUGH, GLFW_FALSE);
         }
@@ -59,11 +71,7 @@ int main()
 
         isMousePressed = glfwGetMouseButton(window.window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
 
-        if (isMousePressed && !wasMousePressed &&
-            (window.ndcX >= objects[0]->transform.position.x - 0.09f) &&
-            (window.ndcX <= objects[0]->transform.position.x + 0.08f) &&
-            (window.ndcY >= objects[0]->transform.position.y - 0.17f) &&
-            (window.ndcY <= objects[0]->transform.position.y + 0.17f))
+        if (isMousePressed && !wasMousePressed && overPenguin)
         {
             runAnimation = !runAnimation;
         }
